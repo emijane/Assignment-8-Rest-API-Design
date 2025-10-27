@@ -1,0 +1,61 @@
+apiVersion: v1
+info:
+  title: Payment Service API
+  version: 1.0.0
+  description: API for making, viewing, and deleting movie ticket payments.
+
+paths:
+  /payments:
+    get:
+      summary: Get all payments for a user
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of payments
+        '404':
+          description: No payments found
+
+    post:
+      summary: Make a new payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reservationId:
+                  type: integer
+                amount:
+                  type: number
+                cardNumber:
+                  type: string
+      responses:
+        '200':
+          description: Payment successful
+        '400':
+          description: Invalid request
+        '402':
+          description: Payment declined
+
+  /payments/{paymentId}:
+    delete:
+      summary: Delete a payment by ID
+      parameters:
+        - name: paymentId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Payment deleted
+        '404':
+          description: Payment not found
+        '500':
+          description: Server error
